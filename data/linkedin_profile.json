@@ -1,0 +1,87 @@
+
+{
+  "name": "Haojun Zhao",
+  "title": "ML Engineer @ Hugging Face | LLM | Distributed training | X19 | MSCS @ NYU",
+  "experience": [
+    {
+      "role": "Machine Learning Engineer",
+      "company": "Hugging Face",
+      "duration": "Sep 2024 to Present · 10 mos",
+      "description": [
+        "Working on nanotron - a 4D parallelism library for training LLMs",
+        "Fine-tuned LLaMA3 8B on 512 H100 GPUs and achieved 100% accuracy on the needle-in-a-haystack test with 1 million tokens by progressively increasing the RoPE theta and sequence length",
+        "Developed Picotron (an educational 4D parallelism library) from scratch https://github.com/huggingface/picotron",
+        "Co-write the blog post for distributed training https://huggingface.co/spaces/nanotron/ultrascale-playbook",
+        "Collaborated on SmolLM2 and published paper https://arxiv.org/abs/2502.02737"
+      ]
+    },
+    {
+      "role": "Machine Learning Engineer intern",
+      "company": "Hugging Face",
+      "duration": "Mar 2024 - Sep 2024 · 7 mos",
+      "description": []
+    },
+    {
+      "role": "Internship",
+      "company": "Vir Biotechnology, Inc.",
+      "duration": "Jun 2023 - Aug 2023 · 3 mos",
+      "description": [
+        "Implemented and compared graph ML methods including Random Walk and Graph Convolution Network (GCN) along with Mutual Interactor algorithms for predicting proteins' properties in Protein-Protein interaction graphs",
+        "Improved the Recall@25 by 5% on CRISPR data by integrating gene expression as node embedding to improve the ability of GCN"
+      ]
+    },
+    {
+      "role": "Part time Research assistant",
+      "company": "New York University",
+      "duration": "Jan 2023 - May 2023 · 5 mos",
+      "description": [
+        "Study the recent work in LLM(e.g. COT, Instruction tuning) and RLHF"
+      ]
+    },
+    {
+      "role": "Machine Learning Engineer intern",
+      "company": "Stellia.ai",
+      "duration": "Mar 2022 - Aug 2022 · 6 mos",
+      "description": [
+        "Built a knowledge graph with 120 relations by using relation extraction, and coreference resolution in NLP",
+        "Enhanced the accuracy of the relation extraction model by 40% by applying distillation to RoBERTa, adding NER information extracted with Spacy",
+        "Evaluated the performance of knowledge graph embedding models for link prediction, including TransE, ConvE, and VAE models"
+      ]
+    },
+    {
+      "role": "Software Engineer",
+      "company": "Fasfox",
+      "duration": "Jun 2021 - Aug 2021 · 3 mos",
+      "description": []
+    }
+  ],
+  "education": [
+    {
+      "institution": "New York University",
+      "degree": "Master of Science - MS, Computer Science",
+      "duration": "Sep 2022 - Dec 2024",
+      "courses": [
+        "Deep Learning system",
+        "Cuda Programming",
+        "Operating system",
+        "Fundamental algorithm"
+      ]
+    },
+    {
+      "institution": "École Polytechnique",
+      "degree": "Engineer's degree(master level) and Bachelor's degree, Data science",
+      "duration": "2019 - 2023",
+      "courses": [
+        "System for big data",
+        "Machine Learning",
+        "Computer Vision",
+        "NLP",
+        "Reinforcement learning",
+        "Statistics",
+        "Modeling of Random Events",
+        "Optimization and Control",
+        "Signal Processing"
+      ]
+    }
+  ]
+}
