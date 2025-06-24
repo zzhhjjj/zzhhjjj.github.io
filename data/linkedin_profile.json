@@ -6,7 +6,7 @@
     {
       "role": "Machine Learning Engineer",
       "company": "Hugging Face",
-      "duration": "Sep 2024 to Present · 10 mos",
+      "duration": "Mar 2024 to Present · 10 mos",
       "description": [
         "Working on nanotron - a 4D parallelism library for training LLMs",
         "Fine-tuned LLaMA3 8B on 512 H100 GPUs and achieved 100% accuracy on the needle-in-a-haystack test with 1 million tokens by progressively increasing the RoPE theta and sequence length",
@@ -16,13 +16,7 @@
       ]
     },
     {
-      "role": "Machine Learning Engineer intern",
-      "company": "Hugging Face",
-      "duration": "Mar 2024 - Sep 2024 · 7 mos",
-      "description": []
-    },
-    {
-      "role": "Internship",
+      "role": "DS Internship",
       "company": "Vir Biotechnology, Inc.",
       "duration": "Jun 2023 - Aug 2023 · 3 mos",
       "description": [
