@@ -6,7 +6,7 @@
     {
       "role": "Machine Learning Engineer",
       "company": "Hugging Face",
-      "duration": "Mar 2024 to Present · 10 mos",
+      "duration": "Mar 2024 to Present",
       "description": [
         "Working on nanotron - a 4D parallelism library for training LLMs",
         "Fine-tuned LLaMA3 8B on 512 H100 GPUs and achieved 100% accuracy on the needle-in-a-haystack test with 1 million tokens by progressively increasing the RoPE theta and sequence length",
