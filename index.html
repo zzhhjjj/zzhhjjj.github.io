@@ -42,7 +42,53 @@
     main {
       max-width: 740px;
       margin: 0 auto;
-      padding: 68px 24px 96px;
+      padding: 40px 24px 96px;
+    }
+
+    /* Top Nav */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .nav-brand {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .nav-brand:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      font-size: 14.5px;
+      padding: 4px 0;
+      color: var(--ink-muted);
+      border-bottom: 1.5px solid transparent;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-link.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--ink);
     }
 
     a {
@@ -362,7 +408,12 @@
 
     @media (max-width: 600px) {
       main {
-        padding: 44px 20px 72px;
+        padding: 28px 20px 72px;
+      }
+
+      .top-nav {
+        padding-bottom: 18px;
+        margin-bottom: 28px;
       }
 
       h1 {
@@ -389,6 +440,14 @@
 </head>
 <body>
   <main>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a class="nav-brand" href="./">Haojun Zhao</a>
+      <div class="nav-links">
+        <a class="nav-link active" href="./" aria-current="page">About</a>
+        <a class="nav-link" href="writing.html">Writing</a>
+      </div>
+    </nav>
+
     <header class="page-header">
       <h1>Haojun (Yohann) Zhao</h1>
       <p class="tagline">ML Systems Engineer @ ByteDance · Previously @ Hugging Face</p>
