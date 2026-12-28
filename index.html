@@ -1,16 +1,592 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Created by MiniMax Agent</title>
-  <script type="module" crossorigin src="/assets/index-DQfcK92J.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-xIeqgSjo.css">
+  <title>Haojun Zhao</title>
+  <meta name="description" content="Haojun (Yohann) Zhao — Machine Learning Engineer at ByteDance, previously Research Engineer at Hugging Face. Large-scale LLM/VLM training, RL infrastructure, and GPU kernels." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='26' font-weight='600'%3EHZ%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --ink-secondary: #3f3f46;
+      --ink-muted: #71717a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #eaeaea;
+      --surface: #fafafa;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 68px 24px 96px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Header */
+    .page-header {
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .tagline {
+      margin-top: 6px;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Bio + Right Portrait (al-folio inspired) */
+    .about-block::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    .portrait-wrap {
+      float: right;
+      width: 216px;
+      margin: 4px 0 18px 32px;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 60%;
+      display: block;
+    }
+
+    .portrait-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #a1a1aa;
+      background: var(--surface);
+    }
+
+    .bio p {
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+    }
+
+    .bio strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .socials {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .social-link:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .social-link svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Expandable Joke */
+    .joke-box {
+      margin-top: 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 12px 16px;
+    }
+
+    .joke-box summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .joke-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .joke-toggle-hint {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .joke-box[open] .joke-toggle-hint::after {
+      content: " (hide)";
+    }
+
+    .joke-box:not([open]) .joke-toggle-hint::after {
+      content: " (read)";
+    }
+
+    .joke-content {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--ink-secondary);
+    }
+
+    .joke-content p {
+      margin-bottom: 11px;
+    }
+
+    .joke-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .joke-dialogue {
+      padding-left: 14px;
+      border-left: 2px solid #e4e4e7;
+      margin-bottom: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .joke-dialogue p {
+      margin-bottom: 3px;
+    }
+
+    .joke-punchline {
+      font-style: italic;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 46px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Open Source */
+    .project-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .project-item {
+      padding: 9px 12px;
+      margin: 0 -12px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .project-item:hover {
+      background-color: var(--surface);
+    }
+
+    .project-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-link {
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .project-link:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .arrow {
+      font-size: 12px;
+      color: var(--ink-muted);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .project-link:hover .arrow {
+      transform: translate(1.5px, -1.5px);
+      color: var(--accent);
+    }
+
+    .paper-link {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .paper-link:hover {
+      color: var(--accent);
+    }
+
+    .project-desc {
+      margin-top: 2px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    /* Work & Education Timelines */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .timeline-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .timeline-primary {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .timeline-role {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      font-weight: 400;
+      margin-left: 6px;
+    }
+
+    .timeline-date {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .timeline-summary {
+      margin-top: 4px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .edu-degree {
+      margin-top: 2px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 44px 20px 72px;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
+
+      .portrait-wrap {
+        float: none;
+        width: 156px;
+        margin: 0 0 20px 0;
+      }
+
+      .timeline-row {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .timeline-role {
+        display: block;
+        margin-left: 0;
+      }
+    }
+  </style>
 </head>
-
 <body>
-  <div id="root"></div>
-</body>
+  <main>
+    <header class="page-header">
+      <h1>Haojun (Yohann) Zhao</h1>
+      <p class="tagline">ML Systems Engineer @ ByteDance · Previously @ Hugging Face</p>
+    </header>
 
+    <div class="about-block">
+      <div class="portrait-wrap">
+        <div class="portrait-frame">
+          <img
+            class="portrait-img"
+            src="images/avatar.jpg"
+            alt="Haojun Zhao"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="portrait-fallback" aria-hidden="true">HZ</div>
+        </div>
+      </div>
+
+      <div class="bio">
+        <p>
+          Hi, I’m <strong>Haojun (Yohann) Zhao</strong>, a machine learning systems engineer working on large-scale LLM &amp; VLM training, reinforcement learning infrastructure, and GPU kernel optimization.
+        </p>
+        <p>
+          I’m currently at <strong>ByteDance</strong> in Santa Clara, building SFT and RL training stacks for 200B–700B models. Recently, I built <a href="https://github.com/bytedance/Invariant-kernel" target="_blank" rel="noopener noreferrer">Invariant-Kernel</a> from scratch to achieve bitwise consistency between RL training and inference without sacrificing throughput.
+        </p>
+        <p>
+          Previously, I was a Research Engineer at <strong>Hugging Face</strong>, where I co-authored the <a href="https://huggingface.co/spaces/nanotron/ultrascale-playbook" target="_blank" rel="noopener noreferrer">Ultra-Scale Playbook</a>, built <a href="https://github.com/huggingface/picotron" target="_blank" rel="noopener noreferrer">Picotron</a> from scratch, maintained <a href="https://github.com/huggingface/nanotron" target="_blank" rel="noopener noreferrer">Nanotron</a>, and owned the training infrastructure for <a href="https://github.com/huggingface/smollm" target="_blank" rel="noopener noreferrer">SmolLM2</a>.
+        </p>
+        <p>
+          Outside of chasing GPU utilization and 0.3ms kernel latencies, you’ll usually find me on the pitch playing soccer.
+        </p>
+
+        <nav class="socials" aria-label="Social links">
+          <a class="social-link" href="https://github.com/zzhhjjj" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.04 11.04 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a class="social-link" href="https://www.linkedin.com/in/haojunzhao/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <a class="social-link" href="https://x.com/Haojun_Zhao14" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            <span>X</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <details class="joke-box">
+      <summary>
+        <span>A favorite joke: Why these five MLEs can never be friends</span>
+        <span class="joke-toggle-hint"></span>
+      </summary>
+      <div class="joke-content">
+        <div class="joke-dialogue">
+          <p><strong>A:</strong> “I’m an MLE.”</p>
+          <p><strong>B:</strong> “No way, me too!”</p>
+          <p><strong>C:</strong> “Nice, we’re all in the same field.”</p>
+          <p><strong>D:</strong> “We should collaborate sometime!”</p>
+          <p><strong>E:</strong> “Let’s start a group chat!”</p>
+        </div>
+
+        <p>Yet these five are destined never to become friends.</p>
+
+        <p><strong>A</strong> is a classical probabilist working on recommender systems, firmly convinced that all human desire can be represented as the inner product of two vectors. Every day, he analyzes the behavior of hundreds of millions of users to predict whether one person will click on a video in the next second. He harbors a near-religious devotion to a 0.1% lift in CTR. Whenever someone explains how LLMs are going to change the world, he politely asks: <em>“Did you run an online A/B test?”</em></p>
+
+        <p><strong>B</strong> is a compute aristocrat training foundation models, convinced that some problems can be solved by adding more data, and the rest by adding more GPUs. He hasn’t derived a gradient by hand in years, yet he knows the company’s GPU cluster topology better than his own family tree. His greatest dream is to one day validate a single intuition without worrying about budget.</p>
+
+        <p><strong>C</strong> is a blue-collar ML Infra engineer who believes the greatest breakthrough in machine learning is getting B’s code to actually run. He has zero interest in what the model learned, but an obsessive curiosity about why it took an extra 0.3 milliseconds. Whenever B announces a major modeling breakthrough, C quietly opens the monitoring dashboard to see how much that breakthrough just cost.</p>
+
+        <p><strong>D</strong> is a pragmatist in Applied ML. Before joining, he read every top-conference paper; after joining, he discovered the company’s most profitable model was an XGBoost trained three years ago by a teammate who already left. He once tried to rewrite the entire production system with deep learning—and eventually achieved the biggest metric gain of his career by fixing a SQL query.</p>
+
+        <p><strong>E</strong> is a new-generation LLM Agent engineer who has never trained a single model since entering the industry. Every day, he alters the behavior of a multi-billion-dollar neural network by editing a paragraph of English. When a model underperforms, he adds an agent; when multiple agents underperform, he adds an agent to manage the other agents.</p>
+
+        <p>One weekend, the five of them decided to get dinner together.</p>
+
+        <p>A retrieved 200 candidate restaurants from past dining logs. B argued the sample size was too small for the model to generalize. C decided to optimize A’s inference latency first. D suggested just picking somewhere at random. E declared that an agent could handle all of this.</p>
+
+        <p>United by their shared faith in the future of AI, all five agreed to go with E’s proposal.</p>
+
+        <p>Three hours later, every restaurant in the neighborhood was closing. After 47 rounds of autonomous deliberation, E’s agent finally asked the five of them a question:</p>
+
+        <p class="joke-punchline">“What would you like to eat?”</p>
+
+        <p>A started reflecting on the cold-start problem in recommender systems.<br />
+        B concluded they needed a larger model.<br />
+        C figured the inference cost of those 47 turns could easily be cut by at least 80%.<br />
+        D quietly ordered takeout.<br />
+        E stayed up all night adding the project to his resume.</p>
+      </div>
+    </details>
+
+    <section aria-labelledby="opensource-heading">
+      <h2 id="opensource-heading" class="section-title">Open Source</h2>
+      <ul class="project-list">
+        <li class="project-item">
+          <div class="project-header">
+            <a class="project-link" href="https://huggingface.co/spaces/nanotron/ultrascale-playbook" target="_blank" rel="noopener noreferrer">
+              <span>Ultra-Scale Playbook</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="project-desc">Co-author, 4K+ likes, adopted by CMU’s Advanced NLP course</p>
+        </li>
+        <li class="project-item">
+          <div class="project-header">
+            <a class="project-link" href="https://github.com/huggingface/picotron" target="_blank" rel="noopener noreferrer">
+              <span>Picotron</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="project-desc">First author, 2K+ GitHub stars</p>
+        </li>
+        <li class="project-item">
+          <div class="project-header">
+            <a class="project-link" href="https://github.com/bytedance/Invariant-kernel" target="_blank" rel="noopener noreferrer">
+              <span>Invariant-Kernel</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="project-desc">First author, High-performance RL training framework</p>
+        </li>
+        <li class="project-item">
+          <div class="project-header">
+            <a class="project-link" href="https://github.com/huggingface/smollm" target="_blank" rel="noopener noreferrer">
+              <span>SmolLM2</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="paper-link" href="https://arxiv.org/abs/2502.02737" target="_blank" rel="noopener noreferrer">paper ↗</a>
+          </div>
+          <p class="project-desc">Training Infrastructure owner</p>
+        </li>
+        <li class="project-item">
+          <div class="project-header">
+            <a class="project-link" href="https://github.com/huggingface/nanotron" target="_blank" rel="noopener noreferrer">
+              <span>Nanotron</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="project-desc">Maintainer, 2K+ GitHub stars</p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="work-heading">
+      <h2 id="work-heading" class="section-title">Work</h2>
+      <div class="timeline-list">
+        <div>
+          <div class="timeline-row">
+            <div>
+              <span class="timeline-primary">ByteDance</span>
+              <span class="timeline-role">Machine Learning Engineer</span>
+            </div>
+            <span class="timeline-date">2025 – Present · Santa Clara, US</span>
+          </div>
+          <p class="timeline-summary">Large-scale SFT &amp; RL training infrastructure, distributed frameworks, and bitwise-consistent GPU kernels for frontier LLMs and VLMs.</p>
+        </div>
+
+        <div>
+          <div class="timeline-row">
+            <div>
+              <span class="timeline-primary">Hugging Face</span>
+              <span class="timeline-role">Research Engineer</span>
+            </div>
+            <span class="timeline-date">2024 – 2025 · Paris, France</span>
+          </div>
+          <p class="timeline-summary">Distributed LLM training frameworks (Nanotron, Picotron), long-context scaling, SmolLM2 training infrastructure, and the Ultra-Scale Playbook.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="education-heading">
+      <h2 id="education-heading" class="section-title">Education</h2>
+      <div class="timeline-list">
+        <div>
+          <div class="timeline-row">
+            <div class="timeline-primary">New York University (NYU)</div>
+            <span class="timeline-date">2022 – 2024</span>
+          </div>
+          <div class="edu-degree">Master of Science in Computer Science</div>
+        </div>
+
+        <div>
+          <div class="timeline-row">
+            <div class="timeline-primary">École Polytechnique</div>
+            <span class="timeline-date">2019 – 2022</span>
+          </div>
+          <div class="edu-degree">Engineer’s Degree (Master-level) &amp; Bachelor’s Degree in Data Science</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
 </html>
